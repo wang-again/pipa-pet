@@ -8,7 +8,7 @@
 
 ## 在 Windows 上运行
 
-请先安装 Git 和 Node.js，推荐 Node.js 24。Electron 44 要求 Node.js 22.12.0 或以上。首次安装需要联网下载依赖和 Electron。
+请先安装 Git 和 Node.js，推荐 Node.js 24。Electron 44 要求 Node.js 22.12.0 或以上。安装依赖和首次启动时请保持联网，首次启动会自动准备 Electron 运行程序。
 
 ```powershell
 git clone https://github.com/wang-again/pipa-pet.git
@@ -61,7 +61,7 @@ npm run dist:win
 ```powershell
 python -m pip install numpy Pillow opencv-python
 python -X utf8 tools/verify_frames.py app
-.\app\node_modules\electron\dist\electron.exe tools/smoke-idle-breath.cjs
+node .\app\node_modules\electron\cli.js tools/smoke-idle-breath.cjs
 ```
 
 [循环选段](tools/find_loop.py)、[重建帧](tools/rebuild.py)和[去背景](tools/keying.py)工具可用于处理自己的素材。请先输出到临时目录，检查首尾接缝、脚底高度和透明边缘，再替换对应动作并同步配置。
