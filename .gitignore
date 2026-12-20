@@ -4,6 +4,9 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/README.en.md
+!/README.ja.md
+!/README.ru.md
 !/LICENSE
 !/LICENSE-ASSETS
 !/app/
