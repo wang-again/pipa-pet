@@ -19,6 +19,19 @@ npm start
 
 桌宠会以透明窗口显示，默认大小为 60%。如果暂时找不到它，打开系统托盘里的噼啪菜单，选择「显示 / 隐藏」或「回到屏幕右下角」。退出可用托盘菜单或右键「设置 → 退出桌宠」。
 
+<details>
+<summary>首次启动时下载 Electron 超时</summary>
+
+如果 `npm ci` 已完成，但启动时出现 `Downloading Electron binary...` 和 `fetch failed`，可在当前 PowerShell 窗口使用 npmmirror 镜像重试。以下命令在 `app/` 目录运行，只设置当前会话的环境变量，保留 Electron 安装器的校验。
+
+```powershell
+$env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
+$env:ELECTRON_CUSTOM_DIR = "{{ version }}"
+npm start
+```
+
+</details>
+
 ## 和噼啪互动
 
 | 操作 | 效果 |
