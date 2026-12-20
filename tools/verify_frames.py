@@ -122,6 +122,18 @@ def main():
         if min(ars) < ALPHA_MIN or max(ars) > ALPHA_MAX:
             problems.append(f"{st}: alpha 占比越界 {min(ars):.2f}~{max(ars):.2f}")
 
+        if st == "happy":
+            # 轻跃没有半透明特效。叠加两种站姿会让收尾的半透明边缘面积
+            # 增至平时的三倍以上，即使首尾帧和平均运动量都正常。
+            edges = []
+            for img in imgs:
+                alpha = np.asarray(img.getchannel("A"))
+                edges.append(np.count_nonzero((alpha > 32) & (alpha < 224)))
+            limit = 2 * np.median(edges)
+            for file, area in zip(files, edges):
+                if area > limit:
+                    problems.append(f"{st}/{file.name}: 半透明区域异常（{area}px > {limit:.0f}px），检查是否叠帧")
+
         diffs = [motion(a, b) for a, b in zip(imgs, imgs[1:])]
         avg = sum(diffs) / len(diffs) if diffs else 0.0
         run = 0

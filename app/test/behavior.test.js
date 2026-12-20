@@ -46,6 +46,13 @@ async function boot(behaviors = {}, random = null, sampleAlpha = null) {
   const ctx = new Proxy({ getImageData: () => ({ data: pixels }) },
     { get: (obj, key) => obj[key] || (() => {}) });
   const canvas = { width: 256, height: 256, getContext: () => ctx };
+  // Only observe the visible canvas, not the offscreen masks used by pickStart.
+  const layers = [];
+  const display = Object.assign(Object.create(ctx), {
+    clearRect() { layers.length = 0; },
+    drawImage(img) { layers.push(img.src); }
+  });
+  const petCanvas = { ...canvas, getContext: () => display };
   const element = { classList: classes, getBoundingClientRect: () => ({ left: 0, top: 0, width: 256, height: 256 }) };
   class Image {
     naturalWidth = 256;
@@ -71,7 +78,7 @@ async function boot(behaviors = {}, random = null, sampleAlpha = null) {
       json: async () => { const c = JSON.parse(fs.readFileSync(fileURLToPath(url), "utf8"));
         Object.assign(c.behaviors, { activityDelaySec: 0, ...behaviors }); return c; },
       text: async () => fs.readFileSync(fileURLToPath(url), "utf8") }),
-    document: { getElementById: (name) => name === "cv" ? canvas : element,
+    document: { getElementById: (name) => name === "cv" ? petCanvas : element,
       createElement: () => canvas, body: element, addEventListener: (name, cb) => { docEvents[name] = cb; } },
     window: win,
     setTimeout: (fn, ms) => { timers.set(++id, { fn, due: now + ms }); return id; },
@@ -99,7 +106,7 @@ async function boot(behaviors = {}, random = null, sampleAlpha = null) {
   const grab = () => { docEvents.mousedown(mouse()); advance(120); winEvents.mousemove(mouse(140)); };
   return { advance, click, doubleClick, grab, callbacks, calls, docEvents, winEvents, mouse, speech: () => speech,
     state: () => win.__pipaPerf.state, trace: () => win.__pipaPerf.transitions, direction: () => win.__pipaPerf.direction,
-    image: () => win.__pipaPerf.image, perf: win.__pipaPerf, element };
+    image: () => win.__pipaPerf.image, perf: win.__pipaPerf, element, layers };
 }
 
 test("single click responds; double click supersedes the pending single and recovers", async () => {
@@ -182,6 +189,17 @@ test("authored click plays its full response, ignores repeated singles, and perm
   assert.equal(p.state(), "drag");
   for (const elapsed of [0, 325, 1000, 3000]) {
     assert.deepEqual(petBehavior.poseFor("interact", elapsed, false, true), { sy: 1, lift: 0, z: 0 });
+  }
+});
+
+test("a hop from idle draws a single pose from the first frame", async () => {
+  const p = await boot();
+  p.advance(420);
+  p.doubleClick();
+  assert.equal(p.state(), "happy");
+  for (let i = 0; i < 6; i++) {
+    assert.deepEqual(p.layers, [p.image()], "the idle paws and tail must not show through");
+    p.advance(16);
   }
 });
 

@@ -416,11 +416,12 @@
 
   function showFrame(img, st) {
     if (st !== drawnState) {
-      // 相邻母版帧直接交接。抓起时的长溶解会把原站姿留在鼠标下方。
-      const sameSequence = (drawnState === "approach" && st === "drop") ||
+      // 轻跃起势已对齐待机。和连续母版一样直接交接，避免手爪和尾巴叠影。
+      const directCut = (drawnState === "idle" && st === "happy") ||
+        (drawnState === "approach" && st === "drop") ||
         (["chomp_enter", "chomp", "hungry_enter", "hungry"].includes(drawnState) &&
          config.animations[drawnState].next === st);
-      activeTransMs = sameSequence ? 0 : (config.animations[st]?.transitionMs ?? transMs);
+      activeTransMs = directCut ? 0 : (config.animations[st]?.transitionMs ?? transMs);
       drawnState = st;
       if (curImg && curImg !== img && activeTransMs > 0) {
         prevImg = curImg;
