@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>桌宠菜单</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { overflow-y: auto; background: #fffaf3; }
+    body { margin: 0; color: #473322; font: 13px/1.45 "Microsoft YaHei", sans-serif; user-select: none; }
+    #menu { padding: 5px; border: 1px solid #e5d5c5; }
+    button { border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    button:not(:disabled):hover, .toggle:hover { background: #f5e7d6; }
+    button:disabled { color: #9d9188; cursor: default; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #b25214; outline-offset: -2px; }
+    .row { display: flex; width: 100%; min-height: 29px; align-items: center; justify-content: space-between; padding: 4px 9px; text-align: left; gap: 8px; }
+    .category { font-weight: 600; }
+    .arrow { color: #96541e; font-size: 16px; line-height: 1; }
+    .divider { margin: 3px 4px; border: 0; border-top: 1px solid #eadccd; }
+    .page-header { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; padding-bottom: 3px; border-bottom: 1px solid #eadccd; }
+    .back { width: 29px; height: 29px; flex: none; }
+    h2 { margin: 0; font: inherit; font-weight: 600; }
+    .toggle { border-radius: 5px; cursor: pointer; }
+    input { accent-color: #d77730; cursor: pointer; }
+    .toggle input { margin: 0; flex: none; }
+    .size-control { padding: 5px 9px 2px; }
+    .size-control label, .size-footer { display: flex; align-items: center; justify-content: space-between; }
+    .size-control label { font-weight: 600; }
+    output { color: #a84e17; font-variant-numeric: tabular-nums; }
+    #size { display: block; width: 100%; margin: 6px 0 1px; }
+    .size-footer { color: #806c59; font-size: 11px; }
+    #reset { color: #8b481c; padding: 4px; }
+  </style>
+</head>
+<body>
+  <main id="menu">
+    <section data-page="home" aria-label="桌宠快捷菜单">
+      <button class="row" data-action="sleep">睡觉</button>
+      <button class="row" data-action="home">回到右下角</button>
+      <button class="row" data-action="hide">隐藏桌宠</button>
+      <hr class="divider">
+      <button class="row category" data-open-page="interaction">日常互动 <span class="arrow" aria-hidden="true">›</span></button>
+      <button class="row category" data-open-page="movement">运动 <span class="arrow" aria-hidden="true">›</span></button>
+      <button class="row category" data-open-page="skills">技能 <span class="arrow" aria-hidden="true">›</span></button>
+      <button class="row category" data-open-page="settings">设置 <span class="arrow" aria-hidden="true">›</span></button>
+    </section>
+    <section data-page="interaction" aria-labelledby="interaction-title" hidden>
+      <header class="page-header"><button class="back" data-open-page="home" aria-label="返回菜单"><span class="arrow" aria-hidden="true">‹</span></button><h2 id="interaction-title">日常互动</h2></header>
+      <button class="row" data-action="respond">噼啪应答</button>
+      <button class="row" data-action="listen">一起听歌 / 停止</button>
+      <button class="row" data-action="curious">好奇张望</button>
+      <button class="row" data-action="hug">抱一抱</button>
+      <button class="row" data-action="lick">舔一舔</button>
+      <button class="row" data-action="chomp">嗑坚果</button>
+      <button class="row" data-action="satisfied">吃饱满足</button>
+      <button class="row" data-action="hungry">饿肚子</button>
+    </section>
+    <section data-page="movement" aria-labelledby="movement-title" hidden>
+      <header class="page-header"><button class="back" data-open-page="home" aria-label="返回菜单"><span class="arrow" aria-hidden="true">‹</span></button><h2 id="movement-title">运动</h2></header>
+      <button class="row" data-action="run">跑一跑</button>
+      <button class="row" data-action="jump">跳一跳</button>
+      <button class="row" data-action="toss">抛一抛</button>
+      <button class="row" data-action="roll">打滚</button>
+      <button class="row" data-action="rollLoop">连续打滚</button>
+      <button class="row" data-action="climb">爬一爬</button>
+      <button class="row" data-action="slide">滑一滑</button>
+    </section>
+    <section data-page="skills" aria-labelledby="skills-title" hidden>
+      <header class="page-header"><button class="back" data-open-page="home" aria-label="返回菜单"><span class="arrow" aria-hidden="true">‹</span></button><h2 id="skills-title">技能</h2></header>
+      <button class="row" data-action="overload">电气过载</button>
+      <button class="row" data-action="dash">冲刺</button>
+      <button class="row" data-action="attract">求关注</button>
+      <button class="row" data-action="bolttail">甩尾拍地</button>
+      <button class="row" data-action="charge">蓄电</button>
+      <button class="row" data-action="zapfluff">炸毛抖顺</button>
+      <button class="row" data-action="dock">入场停靠</button>
+    </section>
+    <section data-page="settings" aria-labelledby="settings-title" hidden>
+      <header class="page-header"><button class="back" data-open-page="home" aria-label="返回菜单"><span class="arrow" aria-hidden="true">‹</span></button><h2 id="settings-title">设置</h2></header>
+      <div class="size-control">
+        <label for="size">桌宠大小 <output id="percent" for="size"></output></label>
+        <input id="size" type="range" min="25" max="200" step="1" disabled>
+        <div class="size-footer"><span>25%–200%</span><button id="reset" disabled>恢复默认</button></div>
+      </div>
+      <hr class="divider">
+      <label class="row toggle">窗口置顶<input type="checkbox" data-setting="alwaysOnTop"></label>
+      <label class="row toggle">空白区域鼠标穿透<input type="checkbox" data-setting="clickThrough"></label>
+      <label class="row toggle" title="暂停自主活动、悬停互动和气泡，保留点击、抓取和睡眠">安静模式<input type="checkbox" data-setting="quiet"></label>
+      <label class="row toggle" title="根据 Windows 媒体播放状态触发">自动陪听<input type="checkbox" data-setting="musicAuto"></label>
+      <label class="row toggle">开机自启<input type="checkbox" data-setting="startWithWindows"></label>
+      <hr class="divider">
+      <button class="row" data-action="quit">退出桌宠</button>
+    </section>
+  </main>
+  <script src="./behavior.js"></script>
+  <script src="./size.js"></script>
+</body>
+</html>

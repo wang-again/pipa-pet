@@ -1,0 +1,4 @@
+node_modules/
+release/
+.tmp/
+g4-evidence.png

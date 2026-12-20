@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent; overflow: hidden; user-select: none;
+      cursor: grab;
+    }
+    body.dragging { cursor: grabbing; }
+    #stage { position: relative; width: 100%; height: 100%; }
+    /* 单画布：每帧一次 drawImage 直接 blit 预解码位图。
+       之前用 <img> 每帧改 src，会触发资源查找与纹理重传，落帧时刻不匀 → 观感抖动。 */
+    #cv {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block;
+      image-rendering: auto;
+      will-change: transform;
+    }
+    /* 穿透模式下悬停宠物本体：轮廓发光提示"这里能抓"（无过渡，避免每帧重算滤镜） */
+    #stage.grab-hint #cv { filter: drop-shadow(0 0 5px rgba(255,150,40,0.85)); }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="cv" width="256" height="256"></canvas>
+  </div>
+  <script src="./timing.js"></script>
+  <script src="./behavior.js"></script>
+  <script src="./headphones.js"></script>
+  <script src="./headphones.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>

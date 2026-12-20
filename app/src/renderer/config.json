@@ -1,0 +1,397 @@
+{
+  "version": 64,
+  "language": "zh",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "fps": 24,
+      "breathAmplitude": 0.35,
+      "exhaleFrame": 54,
+      "transitionMs": 80,
+      "loop": true,
+      "frameCount": 55,
+      "priority": 0
+    },
+    "walk": {
+      "fps": 24,
+      "stopFrames": [0, 1, 4, 8, 13, 16, 20, 23, 33],
+      "loop": true,
+      "frameCount": 34,
+      "priority": 1,
+      "pxPerFrame": 2
+    },
+    "run": {
+      "fps": 24,
+      "stopFrames": [2, 3, 4, 5, 11, 12],
+      "loop": true,
+      "frameCount": 15,
+      "authored": true,
+      "priority": 1,
+      "pxPerFrame": 4,
+      "transitionMs": 80
+    },
+    "drag": {
+      "fps": 24,
+      "transitionMs": 35,
+      "loop": true,
+      "frameCount": 14,
+      "pingPong": true,
+      "priority": 2
+    },
+    "fall": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 17,
+      "pingPong": true,
+      "transitionMs": 80,
+      "priority": 3
+    },
+    "approach": {
+      "fps": 48,
+      "loop": false,
+      "frameCount": 6,
+      "holdLast": true,
+      "transitionMs": 65,
+      "priority": 3
+    },
+    "interact": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 49,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "happy": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 66,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "sleep_enter": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 190,
+      "authored": true,
+      "transitionMs": 100,
+      "next": "sleep"
+    },
+    "sleep": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 46,
+      "authored": true,
+      "transitionMs": 80,
+      "motionProfile": "subtle-breathing"
+    },
+    "sleep_exit": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 120,
+      "authored": true,
+      "transitionMs": 100,
+      "next": "idle"
+    },
+    "drop": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 51,
+      "transitionMs": 65,
+      "priority": 3,
+      "next": "idle"
+    },
+    "chomp_enter": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 48,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "chomp"
+    },
+    "chomp": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 20,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "chomp_exit",
+      "repeatCount": 2
+    },
+    "chomp_exit": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 58,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "satisfied": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 78,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "hungry_enter": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 105,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "hungry"
+    },
+    "hungry": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 22,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "hungry_exit",
+      "repeatCount": 2
+    },
+    "hungry_exit": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 66,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "roll": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 72,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "idle"
+    },
+    "roll_loop": {
+      "fps": 18,
+      "loop": true,
+      "frameCount": 10,
+      "authored": true,
+      "priority": 2,
+      "tumble": true,
+      "repeatCount": 4,
+      "next": "roll_exit"
+    },
+    "roll_exit": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 32,
+      "authored": true,
+      "transitionMs": 0,
+      "priority": 2,
+      "next": "idle"
+    },
+    "toss": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 67,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "lick": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 74,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "jump": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 78,
+      "authored": true,
+      "transitionMs": 60,
+      "priority": 2,
+      "next": "idle",
+      "windowLift": true
+    },
+    "hug": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 84,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "curious": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 73,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "climb": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 23,
+      "repeatCount": 2,
+      "authored": true,
+      "priority": 2,
+      "pxPerFrame": 1
+    },
+    "slide": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 63,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle",
+      "pxPerFrame": 6
+    },
+    "skill_overload": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 95,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "next": "idle"
+    },
+    "skill_dash": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 70,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "next": "idle",
+      "pxPerFrame": 14
+    },
+    "skill_attract": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 80,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "next": "idle"
+    },
+    "skill_bolttail": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 72,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "next": "idle"
+    },
+    "skill_charge": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 90,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "repeatCount": 1,
+      "next": "idle",
+      "heightRangeMax": 50
+    },
+    "skill_zapfluff": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 90,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 3,
+      "next": "idle"
+    },
+    "entrance_dock": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 154,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "skill_response": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 80,
+      "authored": true,
+      "transitionMs": 80,
+      "priority": 2,
+      "next": "idle"
+    },
+    "headphone_put_on": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 96,
+      "authored": true,
+      "transitionMs": 80,
+      "next": "headphone_listen"
+    },
+    "headphone_listen": {
+      "fps": 24,
+      "loop": true,
+      "frameCount": 31,
+      "authored": true,
+      "transitionMs": 0
+    },
+    "headphone_pause": {
+      "source": "headphone_listen",
+      "singleFrame": true,
+      "fps": 4,
+      "holdLast": true,
+      "authored": true,
+      "transitionMs": 0
+    },
+    "headphone_take_off": {
+      "fps": 24,
+      "loop": false,
+      "frameCount": 80,
+      "authored": true,
+      "transitionMs": 0,
+      "next": "idle"
+    }
+  },
+  "bubble": {
+    "enabled": true,
+    "showMs": 2500
+  },
+  "behaviors": {
+    "idleTimeoutSec": [300, 600],
+    "idleBubbleSec": [45, 90],
+    "sleepAutoWakeSec": [180, 480],
+    "activityDelaySec": [40, 85],
+    "activityCooldownSec": 120,
+    "attentionAfterSec": 180,
+    "activityWeights": {
+      "walk": 42, "curious": 17, "happy": 14, "run": 10,
+      "lick": 7, "roll": 6, "skill_attract": 4
+    },
+    "curiousCooldownSec": 90,
+    "hoverDelayMs": 450,
+    "doubleClickMs": 500,
+    "hugDwellSec": 6,
+    "screenEdge": "bounce",
+    "transition": {
+      "type": "crossfade",
+      "ms": 150
+    },
+    "persist": {
+      "position": true,
+      "size": true,
+      "settings": true
+    }
+  }
+}
